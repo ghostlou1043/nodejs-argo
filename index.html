@@ -1,221 +1,175 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>老周的网络笔记</title>
-<meta name="description" content="一个普通运维/网络爱好者的零散记录，关于隧道、排错、日志和一些踩过的坑。">
+<title>Kessler Industrial Supply — Sensors, Encoders &amp; Automation Components</title>
+<meta name="description" content="Kessler Industrial Supply is a family-owned distributor of industrial sensors, proximity switches, encoders and automation components serving manufacturers across the Midwest since 2004.">
+<meta name="keywords" content="industrial sensors, proximity switches, encoders, automation components, Ohio distributor">
 <style>
-  :root { --fg:#2b2b2b; --muted:#7a7a7a; --bg:#fbfaf8; --line:#e8e4de; --accent:#3f6b8f; --warn:#9a5b2a; }
+  :root { --fg:#1f2328; --muted:#5c6570; --line:#d8dde3; --bg:#ffffff; --accent:#1b3a5c; --soft:#f3f5f7; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-         color:var(--fg); background:var(--bg); line-height:1.75; font-size:16px; }
-  .wrap { max-width:760px; margin:0 auto; padding:44px 24px 90px; }
-  header { border-bottom:1px solid var(--line); padding-bottom:22px; margin-bottom:14px; }
-  h1 { font-size:1.55rem; font-weight:600; margin:0 0 8px; letter-spacing:.5px; }
-  .sub { color:var(--muted); font-size:.9rem; }
-  .now { margin-top:14px; font-size:.88rem; color:var(--muted); }
-  .now b { color:var(--accent); font-weight:600; }
-  nav { margin:18px 0 34px; font-size:.9rem; }
-  nav a { color:var(--muted); margin-right:18px; text-decoration:none; border-bottom:1px dotted var(--line); }
-  nav a:hover { color:var(--accent); }
-  article { margin-bottom:52px; }
-  h2 { font-size:1.12rem; font-weight:600; margin:0 0 6px; }
-  .meta { color:var(--muted); font-size:.82rem; margin-bottom:16px; }
+  body { margin:0; font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+         color:var(--fg); background:var(--bg); font-size:15px; line-height:1.75; }
+  .topbar { background:var(--soft); border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .topbar .inner { max-width:1080px; margin:0 auto; padding:6px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  header.site { border-bottom:3px solid var(--accent); }
+  header.site .inner { max-width:1080px; margin:0 auto; padding:22px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .logo { font-size:22px; font-weight:700; color:var(--accent); letter-spacing:.5px; }
+  .logo span { display:block; font-size:11px; font-weight:400; color:var(--muted); letter-spacing:2px; margin-top:3px; text-transform:uppercase; }
+  .contact { font-size:13px; color:var(--muted); text-align:right; line-height:1.65; }
+  .contact b { color:var(--fg); font-size:15px; }
+  nav.main { background:var(--accent); }
+  nav.main .inner { max-width:1080px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:wrap; }
+  nav.main a { color:#fff; text-decoration:none; padding:12px 22px; font-size:14px; letter-spacing:.3px; }
+  nav.main a:hover, nav.main a.on { background:rgba(255,255,255,.14); }
+  .wrap { max-width:1080px; margin:0 auto; padding:36px 20px 60px; }
+  .hero { background:var(--soft); border:1px solid var(--line); padding:28px 30px; margin-bottom:36px; }
+  .hero h1 { font-size:22px; margin:0 0 10px; color:var(--accent); }
+  .hero p { margin:0; color:#3a424b; }
+  h2.sec { font-size:19px; border-left:4px solid var(--accent); padding-left:12px; margin:42px 0 18px; }
   p { margin:0 0 14px; }
-  ul, ol { padding-left:1.3em; margin:0 0 14px; }
-  li { margin-bottom:7px; }
-  code { background:#f1eee8; padding:1px 5px; border-radius:3px; font-size:.87em;
-         font-family:"SFMono-Regular",Consolas,monospace; }
-  pre { background:#f1eee8; padding:14px 16px; border-radius:6px; overflow-x:auto;
-        font-size:.83rem; line-height:1.55; margin:0 0 16px; }
-  pre code { background:none; padding:0; }
-  .note { border-left:3px solid var(--accent); padding:6px 0 6px 14px; color:#555;
-          font-size:.93rem; margin:18px 0; background:#f7f5f1; }
-  .warn { border-left:3px solid var(--warn); padding:6px 0 6px 14px; color:#6b4a2f;
-          font-size:.93rem; margin:18px 0; background:#fbf6f1; }
-  blockquote { margin:0 0 16px; padding-left:14px; border-left:2px solid var(--line);
-               color:var(--muted); font-size:.94rem; }
-  footer { margin-top:40px; padding-top:22px; border-top:1px solid var(--line);
-           color:var(--muted); font-size:.84rem; }
-  a { color:var(--accent); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .tag { display:inline-block; font-size:.75rem; color:var(--muted); border:1px solid var(--line);
-         border-radius:10px; padding:1px 8px; margin-right:6px; }
-  .slogan { margin-top:10px; font-size:.88rem; color:var(--muted); font-style:italic; }
-  @media (max-width:520px){ .wrap{padding:30px 18px 60px;} h1{font-size:1.3rem;} }
+  .cols { display:flex; gap:28px; flex-wrap:wrap; }
+  .col { flex:1 1 300px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-bottom:16px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--soft); font-weight:600; }
+  ul { padding-left:1.3em; margin:0 0 16px; }
+  li { margin-bottom:6px; }
+  .products { display:flex; gap:20px; flex-wrap:wrap; }
+  .product { flex:1 1 300px; border:1px solid var(--line); padding:18px 20px; }
+  .product h3 { font-size:16px; margin:0 0 8px; color:var(--accent); }
+  .product .model { font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .product p { font-size:14px; color:#3a424b; margin:0; }
+  footer.site { border-top:1px solid var(--line); background:var(--soft); margin-top:20px; }
+  footer.site .inner { max-width:1080px; margin:0 auto; padding:24px 20px; font-size:13px; color:var(--muted); line-height:1.9; }
+  .copy { text-align:center; padding:12px 20px; font-size:12px; color:#8a929b; border-top:1px solid var(--line); }
+  @media (max-width:640px){ .contact{text-align:left;} nav.main a{padding:10px 14px; font-size:13px;} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>老周的网络笔记</h1>
-    <div class="sub">一个普通运维的零散记录 · 想到就写 · 不对的地方欢迎指正（虽然也没地方留言）</div>
-    <div class="now">最后更新：<b id="lastUpdate">—</b> · 最近在看：<span id="nowReading">—</span></div>
-    <div class="slogan" id="slogan">—</div>
-  </header>
 
-  <nav>
-    <a href="#tunnel">隧道</a>
-    <a href="#tls">TLS</a>
-    <a href="#log">日志</a>
-    <a href="#fail">翻车记录</a>
-    <a href="#misc">杂项</a>
-  </nav>
-
-  <p>先说清楚：这不是教程，就是我自己备忘用的。写下来的东西大多是“当时这么弄好了”，换个环境可能就不灵。别照抄，尤其别在生产上照抄。这个页面每次打开内容会有些不一样，是我故意的，免得看着太像一张死页面。</p>
-
-  <div id="posts"></div>
-
-  <footer>
-    老周的网络笔记 · 个人备忘 · 内容仅供参考 · 不构成任何建议<br>
-    页面纯静态，无外部资源，无跟踪脚本。
-  </footer>
+<div class="topbar">
+  <div class="inner">
+    <span>Kessler Industrial Supply — Distributor of Sensors &amp; Automation Components</span>
+    <span>Mon–Fri 8:00am–5:00pm ET · Will call available</span>
+  </div>
 </div>
 
-<script>
-(function () {
-  // ---- 内容池：全部写死在页面里，运行时不发任何请求 ----
-  var posts = [
-    {
-      id: "tunnel",
-      title: "端口转发排错，我的固定顺序",
-      date: "2025-03-12",
-      tags: ["隧道", "排错"],
-      html: '<p>被问过太多次“端口通了但连不上”，干脆把顺序固定下来。先本机、再链路、最后应用，别一上来就怀疑程序。</p>'
-        + '<pre><code>ss -tlnp | grep 端口\nip route get 目标地址\ntraceroute -T -p 端口 目标地址</code></pre>'
-        + '<p>如果 <code>ss</code> 显示监听正常但外面连不上，九成是安全组或者本机防火墙。iptables 和 nftables 混用的时候规则顺序特别容易看漏，我一般直接导出来逐条看，别用 <code>-L</code> 看那种格式化过的输出，容易漏掉链。</p>'
-        + '<pre><code>iptables -S\nnft list ruleset</code></pre>'
-        + '<div class="note">小技巧：<code>ss -tlnp</code> 里如果监听地址是 <code>127.0.0.1</code> 而不是 <code>0.0.0.0</code>，外面当然连不上。这个我见过不止一次，包括我自己。</div>'
-        + '<p>还有一次是容器里监听正常，宿主机也映射了，但就是不通。最后发现是 docker 的 <code>iptables</code> 规则和宿主机的规则打架，<code>DOCKER-USER</code> 链里被前面一条 <code>DROP</code> 截了。查这种问题，<code>iptables -t nat -S</code> 和 <code>iptables -S DOCKER-USER</code> 一起看，快很多。</p>'
-    },
-    {
-      id: "tls",
-      title: "TLS 握手慢，别急着怪证书",
-      date: "2025-02-27",
-      tags: ["TLS", "网络"],
-      html: '<p>握手慢的情况我遇到过几种，按出现频率排：</p>'
-        + '<ol>'
-        + '<li><strong>MTU 不一致。</strong> 小包阶段握手正常，一到传证书链这种大包就卡住。表现是 <code>openssl s_client</code> 停在某个地方不动，等很久才超时。临时把 MTU 调小验证一下就知道。</li>'
-        + '<li><strong>中间设备碰了 SNI。</strong> ClientHello 发出去就没下文。这种用 <code>-servername</code> 和不带 <code>-servername</code> 各试一次，对比很明显。</li>'
-        + '<li><strong>系统时间偏了。</strong> 偏差大了证书直接校验失败，看起来像握手中断，其实是证书有效期判断没过。<code>timedatectl</code> 看一眼就行。</li>'
-        + '</ol>'
-        + '<pre><code>openssl s_client -connect 主机:443 -servername 域名\ntimedatectl status</code></pre>'
-        + '<p>顺带说一句，抓包的时候别只看 <code>tcpdump</code> 的默认输出，加 <code>-w</code> 存下来用 Wireshark 看握手细节，比在终端里猜强。我早期就是死盯着终端输出，浪费一下午。</p>'
-    },
-    {
-      id: "log",
-      title: "小环境就别上重型监控了",
-      date: "2025-01-19",
-      tags: ["日志", "运维"],
-      html: '<p>一两台机器、几个服务，真没必要上 Prometheus + Grafana 那一套。我的做法是 <code>journalctl</code> 按时间窗过滤，配一个定时脚本把关键指标写本地文件，静态页面展示。重点是<strong>控制日志量</strong>，磁盘被调试日志写满这种事，比服务挂掉还难查。</p>'
-        + '<pre><code>journalctl --since "1 hour ago" -u 服务名 --no-pager\ndf -h /var\ndu -sh /var/log/* | sort -h | tail</code></pre>'
-        + '<p>日志轮转一定要配，<code>logrotate</code> 默认策略不一定适合你。我吃过一次亏：某个服务 debug 日志开着忘了关，一周写了 40G，磁盘满了之后数据库直接起不来，排查了半天才发现根因在日志。</p>'
-        + '<div class="warn">教训：任何服务上线前，先把日志级别和轮转确认一遍。别等出事再回头找。</div>'
-    },
-    {
-      id: "fail",
-      title: "翻车记录：一次想当然的“优化”",
-      date: "2024-12-08",
-      tags: ["翻车", "复盘"],
-      html: '<p>有次觉得某条链路延迟高，看了一篇帖子说调 TCP 参数能“显著提速”，就在生产上改了 <code>net.ipv4.tcp_*</code> 一堆值。结果当天下午部分长连接开始间歇性断开，用户反馈“时好时坏”。</p>'
-        + '<p>回滚之后正常。后来老实抓包看，发现根本不是 TCP 参数的问题，是中间某跳对特定包长有处理，改参数反而把包长分布改了，更容易被处理。这件事之后我给自己定了条规矩：<strong>任何“调参优化”先在小流量环境放至少 24 小时，再谈上生产。</strong></p>'
-        + '<blockquote>很多“玄学优化”帖子，作者的环境和你差得远。参数不是越调越快的，很多时候默认值就是最稳的。</blockquote>'
-    },
-    {
-      id: "dns",
-      title: "DNS 污染和解析异常，怎么快速区分",
-      date: "2024-11-21",
-      tags: ["DNS", "排错"],
-      html: '<p>解析结果不对，先别急着骂运营商。我的判断顺序是：本机 hosts、本地缓存、递归解析、权威解析，一层层往上。</p>'
-        + '<pre><code>cat /etc/hosts\ndig +short 域名\n dig @8.8.8.8 域名 +short\ndig @权威NS 域名 +short</code></pre>'
-        + '<p>如果换公共 DNS 就正常、用本地 DNS 就不对，大概率是本地递归被污染或者缓存脏了。反过来如果公共 DNS 和权威结果都不一致，那问题在更上游。</p>'
-        + '<div class="note">别只查 A 记录。有次排查半天，最后发现是 AAAA 记录解析到了一个不可达的 v6 地址，浏览器优先走了 v6 才超时。</div>'
-    },
-    {
-      id: "backup",
-      title: "备份这事，验证比做备份更重要",
-      date: "2024-10-30",
-      tags: ["备份", "运维"],
-      html: '<p>见过太多“有备份但恢复不了”的情况。备份脚本跑成功不等于备份可用，我现在的做法是定期从备份里随机抽一个文件恢复出来对比校验和。</p>'
-        + '<pre><code>tar -tzf backup.tar.gz | head\nsha256sum 恢复出来的文件 原文件</code></pre>'
-        + '<p>还有一点：备份别和源数据放同一块盘、同一个机房。这个道理都懂，但真出事的时候才发现“异地”只是另一个分区的人，我见过。</p>'
-        + '<blockquote>没验证过的备份，等于没有备份。</blockquote>'
-    },
-    {
-      id: "shell",
-      title: "几个我常用的 shell 小习惯",
-      date: "2024-09-15",
-      tags: ["shell", "杂项"],
-      html: '<p>不算技巧，就是习惯，写下来提醒自己。</p>'
-        + '<ul>'
-        + '<li>危险命令先 <code>echo</code> 一遍再执行，尤其带 <code>rm -rf</code> 和通配符的。</li>'
-        + '<li><code>set -euo pipefail</code> 写在脚本开头，能挡掉不少低级错误。</li>'
-        + '<li>长命令用 <code>Ctrl+X Ctrl+E</code> 丢进编辑器改，比在命令行里挪光标舒服。</li>'
-        + '<li>历史命令搜 <code>Ctrl+R</code>，别一条条翻上箭头。</li>'
-        + '</ul>'
-        + '<p>最后一条：脚本里路径尽量用绝对路径，cron 里的环境变量和你登录 shell 里不一样，这个坑我踩过。</p>'
-    },
-    {
-      id: "misc",
-      title: "杂项和一些零散结论",
-      date: "不定期",
-      tags: ["杂项"],
-      html: '<ul>'
-        + '<li>改配置前先备份，改完先本机验证再对外。这条看着废话，但真能救你。</li>'
-        + '<li>任何“一键脚本”先读一遍再跑，尤其带 <code>curl | bash</code> 的，你不知道它里面干了什么。</li>'
-        + '<li>IP 信誉这东西，比什么协议隐蔽性都影响可用性。尽量用干净的地址，别在已经被标记的段上折腾。</li>'
-        + '<li>遇到说不清的现象，先抓包，再猜。猜是最浪费时间的。</li>'
-        + '<li>文档和注释别偷懒。三个月后回来，只有注释能救你。</li>'
-        + '<li>别在生产上直接 vim 改配置。改完 <code>nginx -t</code> 或者对应的检查命令跑一遍再 reload，能少很多事。</li>'
-        + '</ul>'
-        + '<p>大概就这些，后面想到再补。页面是纯静态的，没评论、没统计、没外部依赖，加载完就结束了。之所以做成静态的，是因为我懒，不想维护后端。</p>'
-    }
-  ];
+<header class="site">
+  <div class="inner">
+    <div class="logo">Kessler Industrial Supply<span>Columbus, Ohio · Since 2004</span></div>
+    <div class="contact">
+      Sales: <b>(614) 555-0182</b><br>
+      Technical Support: <b>(614) 555-0187</b><br>
+      4820 Industrial Parkway, Columbus, OH 43228
+    </div>
+  </div>
+</header>
 
-  var updates = ["2025-03-14","2025-03-12","2025-03-09","2025-03-05","2025-02-28","2025-02-27","2025-02-20"];
-  var nowReadingPool = ["一本讲 TCP/IP 的旧书，翻到拥塞控制那章","Wireshark 的显示过滤器文档","某个开源代理项目的 issue 区","nginx 的官方配置手册","自己的旧笔记，整理归档","一篇讲 TLS 1.3 握手的博客"];
-  var slogans = [
-    "记录不是为了教别人，是为了三个月后的自己。",
-    "先抓包，再猜。",
-    "默认值往往是最稳的。",
-    "没验证过的备份，等于没有备份。",
-    "任何一键脚本，先读一遍再跑。",
-    "翻车不可怕，不复盘才可怕。"
-  ];
+<nav class="main">
+  <div class="inner">
+    <a href="#" class="on">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#products">Products</a>
+    <a href="#service">Support</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-  function pick(arr, n) {
-    var copy = arr.slice();
-    var out = [];
-    n = Math.min(n, copy.length);
-    while (out.length < n) {
-      var i = Math.floor(Math.random() * copy.length);
-      out.push(copy.splice(i, 1)[0]);
-    }
-    return out;
-  }
+<div class="wrap">
 
-  function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  <div class="hero">
+    <h1>Industrial Sensors and Automation Components, In Stock</h1>
+    <p>Kessler Industrial Supply is a family-owned distributor of proximity switches, photoelectric sensors, encoders and related automation components. We stock common configurations for same-day or next-day shipment and support customers throughout Ohio, Indiana, Kentucky and the surrounding region.</p>
+  </div>
 
-  function renderPost(p) {
-    var tags = p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
-    return '<article id="' + p.id + '">'
-      + '<h2>' + p.title + '</h2>'
-      + '<div class="meta">' + p.date + ' · ' + tags + '</div>'
-      + p.html
-      + '</article>';
-  }
+  <h2 class="sec" id="about">About Us</h2>
+  <div class="cols">
+    <div class="col">
+      <p>Kessler Industrial Supply was founded in 2004 by Daniel Kessler, a former maintenance engineer who spent fifteen years on the plant floor before opening the business. The company remains family-owned and operates from a single warehouse and office location on Industrial Parkway in Columbus.</p>
+      <p>We are a distributor, not a manufacturer. Our role is to keep common sensor and encoder configurations on the shelf, help customers match a failed part to a working replacement, and provide straightforward technical answers without a sales pitch.</p>
+    </div>
+    <div class="col">
+      <p>Our customers are primarily small and mid-sized machine builders, packaging equipment integrators, and maintenance departments in food processing, material handling and general manufacturing. We are deliberately small: nine employees, roughly 12,000 square feet of warehouse space, and about 300 stocked part numbers.</p>
+      <p>We do not carry every brand. We stock what our customers actually order, and we will tell you plainly when a part is outside what we can support.</p>
+    </div>
+  </div>
 
-  // 头部的“最后更新”和“最近在看”
-  document.getElementById('lastUpdate').textContent = pickOne(updates);
-  document.getElementById('nowReading').textContent = pickOne(nowReadingPool);
-  document.getElementById('slogan').textContent = pickOne(slogans);
+  <h2 class="sec" id="products">Products</h2>
+  <div class="products">
+    <div class="product">
+      <h3>Inductive Proximity Sensors</h3>
+      <div class="model">M8 / M12 / M18 / M30 · 1–15 mm sensing</div>
+      <p>Shielded and unshielded bodies, NPN or PNP output, 3-wire and 2-wire configurations. 10–30 VDC, IP67 rated. Common sizes kept in stock for metal detection, end-of-travel, counting and position sensing.</p>
+    </div>
+    <div class="product">
+      <h3>Photoelectric Sensors</h3>
+      <div class="model">Diffuse · Retro-reflective · Through-beam</div>
+      <p>Sensing ranges from 100 mm to 10 m depending on type. NPN/PNP selectable on most models, with sensitivity adjustment on diffuse units. Used for presence detection, part counting and conveyor indexing.</p>
+    </div>
+    <div class="product">
+      <h3>Rotary Encoders</h3>
+      <div class="model">Incremental · 100–2500 PPR</div>
+      <p>Shaft diameters 6, 8 and 10 mm. Output options include open collector, push-pull and line driver. Common resolutions stocked; special resolutions available on order with typical lead times of two to three weeks.</p>
+    </div>
+    <div class="product">
+      <h3>Cordsets and Mounting</h3>
+      <div class="model">M8 / M12 connectors · Brackets · Hardware</div>
+      <p>Molded cordsets in 2 m and 5 m lengths, straight and right-angle. Mounting brackets, nuts and adapters for common sensor bodies. Order with sensors to avoid separate freight and minimums.</p>
+    </div>
+  </div>
 
-  // 每次打开随机抽 3~4 篇，顺序打乱
-  var count = 3 + Math.floor(Math.random() * 2); // 3 或 4
-  var chosen = pick(posts, count);
-  document.getElementById('posts').innerHTML = chosen.map(renderPost).join('');
-})();
-</script>
+  <h2 class="sec" id="service">Support</h2>
+  <div class="cols">
+    <div class="col">
+      <p><strong>Selection help:</strong> Tell us what you are sensing, the required distance, output type and mounting constraints, and we will suggest stocked options. For safety-related or hazardous-location applications we will refer you to the original manufacturer or a qualified integrator rather than guess.</p>
+      <p><strong>Cross-reference:</strong> If a part has been discontinued or has a long lead time, we will help identify a close replacement and provide a wiring comparison.</p>
+    </div>
+    <div class="col">
+      <p><strong>Warranty:</strong> Stocked items carry a 12-month warranty from the ship date against defects in materials and workmanship. Damage from misapplication or improper wiring is not covered. Terms are printed on the packing slip.</p>
+      <p><strong>Shipping:</strong> Stocked items usually ship same day if ordered before 2:00pm ET. Will call is available during business hours. We ship UPS and FedEx; freight is quoted at time of order.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Common Stocked Configurations</h2>
+  <table>
+    <tr><th>Category</th><th>Typical Configuration</th><th>Output</th><th>Rating</th><th>Status</th></tr>
+    <tr><td>Inductive proximity</td><td>M12, 4 mm sensing</td><td>NPN NO / PNP NO</td><td>IP67</td><td>In stock</td></tr>
+    <tr><td>Inductive proximity</td><td>M18, 8 mm sensing</td><td>NPN NO / PNP NO</td><td>IP67</td><td>In stock</td></tr>
+    <tr><td>Photoelectric</td><td>Diffuse, 300 mm range</td><td>NPN / PNP selectable</td><td>IP65</td><td>In stock</td></tr>
+    <tr><td>Rotary encoder</td><td>Incremental, 1024 PPR</td><td>Push-pull</td><td>IP54</td><td>Limited stock</td></tr>
+    <tr><td>Cordset</td><td>M12, 4-pin, 2 m</td><td>—</td><td>—</td><td>In stock</td></tr>
+  </table>
+  <p style="font-size:13px;color:#5c6570;">The table above is a representative sample of common stock. Availability changes; please confirm current stock and pricing when ordering.</p>
+
+  <h2 class="sec" id="contact">Contact</h2>
+  <div class="cols">
+    <div class="col">
+      <p><strong>Kessler Industrial Supply</strong></p>
+      <p>4820 Industrial Parkway<br>
+      Columbus, OH 43228<br>
+      Sales: (614) 555-0182<br>
+      Technical Support: (614) 555-0187<br>
+      Fax: (614) 555-0190<br>
+      Email: sales@kesslerindustrial.com</p>
+    </div>
+    <div class="col">
+      <p><strong>Visiting:</strong> Our office and warehouse are in the Westbelt industrial area, just off I-270. Will call is available during business hours. Please call ahead so we can have your order pulled and ready.</p>
+      <p><strong>Careers:</strong> We are not currently hiring. We do not accept unsolicited resumes by email.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site">
+  <div class="inner">
+    <p>Kessler Industrial Supply · Distributor of industrial sensors, encoders and automation components</p>
+    <p>4820 Industrial Parkway, Columbus, OH 43228 · (614) 555-0182 · sales@kesslerindustrial.com</p>
+    <p style="font-size:12px;color:#8a929b;">Product specifications are provided for reference only and are subject to change. Brand names, where referenced, are the property of their respective owners. Kessler Industrial Supply is an independent distributor and is not affiliated with any manufacturer named on this site.</p>
+  </div>
+</footer>
+<div class="copy">© 2004–2025 Kessler Industrial Supply. All rights reserved.</div>
+
 </body>
 </html>
